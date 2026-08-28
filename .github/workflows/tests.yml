@@ -6,7 +6,7 @@ jobs:
     runs-on: ${{ matrix.os }}
     strategy:
       matrix:
-        perl: ['5.16','5.18','5.20','5.22','5.30','5.32','5.34','5.36']
+        perl: ['5.16','5.18','5.20','5.22','5.30','5.32','5.34','5.36','5.38','5.40','5.42','5.44']
         os: [ubuntu-latest, windows-latest, macos-latest]
     steps:
       - uses: actions/checkout@v2
@@ -14,6 +14,7 @@ jobs:
         uses: shogo82148/actions-setup-perl@v1
         with:
           perl-version: ${{ matrix.perl }}
+          install-modules: LWP::UserAgent
       - name: Show perl version
         run: perl -V
       - name: Install specific dependencies
